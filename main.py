@@ -755,6 +755,7 @@ def main():
     assert img.size == (1024, 1024), img.size
     path = os.path.join(out_dir, "entry.png")
     img.save(path, format="PNG")
+    os.chmod(path, 0o644)  # grader reads /output as a different user
     size = os.path.getsize(path)
     digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
     assert size <= 1048576, "entry.png over 1 MiB: %d" % size
