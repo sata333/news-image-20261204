@@ -19,17 +19,20 @@ A one-image newspaper of Friday 4 December 2026: **39 sourced stories** across
 
 ## How it is built
 
-`main.py` (Python 3, standard library plus Pillow) draws the 1024×1024 PNG
-deterministically — two runs produce byte-identical output. Fonts are bundled
-under `fonts/` (DejaVu) so the entry also renders where no system fonts exist,
-and the image is written to `$MAKEFUN_OUTPUT_DIR` when set, otherwise to
-`output/`. The world map is drawn from the land bitmap in `worldmap.txt`.
+`main.py` (Python 3, standard library only — no Pillow, no bundled
+fonts) draws the 1024×1024 PNG deterministically — two runs produce
+byte-identical output. The raster canvas, a 5×7 bitmap font defined in
+code, the vector icons and the PNG encoder are all written from
+scratch in `main.py`, so it also runs in a bare interpreter where
+nothing else is installed. The image is written to
+`$MAKEFUN_OUTPUT_DIR` when set, otherwise to `output/`. The world
+map is drawn from the land bitmap in `worldmap.txt`.
 
 Run it:
 
 ```sh
 python3 main.py
-# writes output/entry.png (1024x1024, 241,861 bytes)
+# writes output/entry.png (1024x1024, 43,332 bytes)
 ```
 
 ## Licence
